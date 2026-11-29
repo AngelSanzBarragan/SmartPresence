@@ -1,17 +1,33 @@
 \documentclass[12pt, a4paper]{report}
 
 % Paquetes básicos
-\usepackage[utf8]{inputenc} 
-\usepackage[spanish]{babel} 
-\usepackage{graphicx} 
-\usepackage{hyperref} 
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
 \usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
 \geometry{a4paper, margin=2.5cm}
+
+% Soporte para tildes en bloques de código
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    literate=
+      {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+      {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+      {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+}
 
 % Información del documento
 \title{\textbf{Memoria Técnica: SmartPresence}}
-\author{Angel Sanz Barragan \and Mark Ruiz Correa}
-\date{Sprint 1 - 21/10/2026}
+\author{Ángel Sanz Barragán \and Mark Ruiz Correa}
+\date{Sprint 2 - 28/11/2026}
 
 \begin{document}
 
@@ -23,7 +39,7 @@
 
 \section{Nombre del proyecto y frase de venta}
 El proyecto se denomina \textbf{SmartPresence}. \\
-Nuestra frase de venta que define el producto es: \textit{"La digitalización definitiva del control horario del profesorado."}
+Nuestra frase de venta que define el producto es: \textit{``La digitalización definitiva del control horario del profesorado.''}
 
 \section{Problema o necesidad detectada y usuario/cliente objetivo}
 \subsection{Problema detectado}
@@ -43,6 +59,197 @@ Para resolver el problema planteado, el proyecto SmartPresence persigue los sigu
     \item \textbf{Centralización de datos:} Desarrollar una API REST robusta que actúe como backend, soportada por una base de datos relacional desplegada en contenedores Docker, garantizando la persistencia y seguridad de la información.
     \item \textbf{Accesibilidad móvil:} Crear una aplicación móvil multiplataforma utilizando el framework Flutter, que consuma la API y muestre de forma visual y en tiempo real (mediante indicadores semafóricos verde/rojo) la presencia del profesorado en el centro.
     \item \textbf{Aplicación de metodologías ágiles:} Gestionar todo el ciclo de vida del desarrollo de software mediante Scrum, versionado de código en GitHub y documentación técnica en formato LaTeX.
+\end{itemize}
+
+\chapter{Planificación, infraestructura y avances del Sprint 1}
+
+\section{Equipo y metodología}
+El proyecto se gestiona con la metodología ágil \textbf{Scrum}, organizada en sprints y con un tablero Kanban en GitHub. El reparto de roles es el siguiente:
+\begin{itemize}
+    \item \textbf{Ángel Sanz Barragán:} Scrum Master, responsable de hardware (ESP32) e infraestructura de backend (API REST y Docker).
+    \item \textbf{Mark Ruiz Correa:} Product Owner auxiliar, responsable del cliente móvil (Flutter, UX/UI) y de la documentación (memoria en LaTeX).
+\end{itemize}
+
+\subsection{Definition of Done (DoD)}
+Una tarea se considera terminada y pasa a la columna \textit{Hecho} cuando cumple los siguientes criterios:
+\begin{enumerate}
+    \item El entregable cumple los requisitos descritos en su \textit{Issue}.
+    \item Compila y se ejecuta en local sin errores.
+    \item El código sigue las convenciones del proyecto y está comentado donde es necesario.
+    \item Los cambios se incorporan mediante \textbf{Pull Request} hacia la rama \texttt{main}.
+    \item La documentación técnica asociada se actualiza si la tarea lo requiere.
+    \item El \textbf{Issue} queda cerrado y vinculado al commit o al \textbf{Pull Request}.
+\end{enumerate}
+
+\section{Infraestructura en GitHub}
+Todo el trabajo se centraliza en un único repositorio, que separa el código (\texttt{src/}) de la documentación (\texttt{docs/}):
+
+\begin{lstlisting}
+SmartPresence/
+|-- README.md
+|-- docs/
+|   |-- actas/          # Actas de reuniones y presentaciones
+|   |-- adr/            # Registros de decisiones de arquitectura
+|   |-- memoria/        # Fuentes LaTeX (.tex) y PDF compilado
+|   `-- retrospectivas/ # Retrospectivas de cada sprint
+`-- src/
+    |-- backend/        # API REST en Spring Boot y docker-compose.yml
+    |-- hardware/       # Código C++ para ESP32
+    `-- mobile/         # Aplicación móvil en Flutter
+\end{lstlisting}
+
+Se trabaja con ramas de desarrollo por persona (\texttt{dev/angel} y \texttt{dev/mark}) y se integran en \texttt{main} mediante \textit{Pull Requests}. El repositorio cuenta con \textit{Milestones} por sprint para planificar las tareas y con \textit{Issues} etiquetados por área (\texttt{hardware}, \texttt{backend}, \texttt{mobile}, \texttt{docs}, \texttt{infra}), lo que facilita el seguimiento del trabajo.
+
+\section{Tablero ágil y backlog}
+Se han definido 15 historias de usuario que cubren todo el alcance del proyecto y se han repartido entre los distintos \textit{Milestones}. Las tareas planificadas inicialmente para el Sprint 1 fueron:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Issue} & \textbf{Tarea} & \textbf{Área} & \textbf{Responsable} \\
+\midrule
+\#3  & Configurar entorno de base de datos con Docker & infra & Ángel \\
+\#5  & Leer UID de tarjeta con módulo MFRC522 & hardware & Ángel \\
+\#8  & Crear esquema de BD (Profesor y Registro\_Fichaje) & backend & Ángel \\
+\#12 & Redactar Capítulo 1 de la memoria en LaTeX & docs & Mark \\
+\#22 & Crear estructura base del proyecto Flutter & infra, mobile & Mark \\
+\bottomrule
+\end{tabular}
+\caption{Tareas planificadas para el Sprint 1.}
+\end{table}
+
+\subsection{Backend: base de datos con Docker}
+La base de datos relacional es \textbf{PostgreSQL 15} y se despliega en un contenedor Docker, de modo que cualquier miembro del equipo puede levantar el mismo entorno mediante el archivo \texttt{docker-compose.yml}:
+
+\begin{lstlisting}
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: smartpresence_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: smartpresence
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+\end{lstlisting}
+
+Los datos se guardan en el volumen \texttt{pgdata}, por lo que persisten aunque el contenedor se detenga o se vuelva a crear. El contenedor se arranca con \texttt{docker compose up -d} y se comprueba con \texttt{docker ps}, donde aparece \texttt{smartpresence\_db} en ejecución, escuchando en el puerto 5432.
+
+\textbf{Nota:} Las credenciales actuales son valores de desarrollo local. Antes de cualquier despliegue en producción deberán sustituirse y gestionarse fuera del repositorio mediante variables de entorno (por ejemplo, con un archivo \texttt{.env}).
+
+\subsection{Cliente móvil: proyecto Flutter}
+Se preparó la estructura inicial de carpetas del proyecto móvil en \texttt{src/mobile/}. La inicialización completa del proyecto Flutter y la pantalla de Login (Issue \#23) se completaron durante el Sprint 2 y se documentan en el Capítulo~\ref{cap:sprint2}.
+
+\subsection{Documentación}
+La memoria técnica se redacta en \textbf{LaTeX} y se versiona en \texttt{docs/memoria/}. En el Sprint 1 se completó el Capítulo 1 (introducción, problema y objetivos) y se preparó la presentación del cierre del sprint.
+
+\section{Retrospectiva del Sprint 1}
+\begin{itemize}
+    \item \textbf{Qué ha ido bien:} Organización rápida del tablero Kanban y reparto equilibrado de roles desde el primer día.
+    \item \textbf{Qué ha ido mal:} Conflictos de Git al fusionar ramas simultáneamente (README y estructura de carpetas).
+    \item \textbf{Qué mejorar en el Sprint 2:} Comunicar los cambios antes de subir a \texttt{main} y centrarse en el desarrollo técnico del backend y la aplicación móvil.
+\end{itemize}
+
+\chapter{Sprint 2: Desarrollo del Backend y aplicación móvil}
+\label{cap:sprint2}
+
+\section{Objetivos del sprint}
+El Sprint 2 se ha centrado en construir la base funcional del software del sistema: desarrollar la API REST en \textbf{Java con Spring Boot} conectada a la base de datos PostgreSQL en Docker, e inicializar el proyecto móvil en \textbf{Flutter} con las pantallas de acceso. Siguiendo lo acordado en la retrospectiva anterior, cada miembro ha trabajado en su rama individual (\texttt{dev/angel} y \texttt{dev/mark}) integrando los cambios mediante \textit{Pull Requests}.
+
+\section{Tareas del sprint}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Issue} & \textbf{Tarea} & \textbf{Área} & \textbf{Resp.} & \textbf{Estado} \\
+\midrule
+\#8  & Crear esquema de BD (Profesor y Registro\_Fichaje) & backend & Ángel & Hecho \\
+\#9  & Crear endpoint \texttt{POST /fichaje} & backend & Ángel & Hecho \\
+\#11 & Crear endpoints \texttt{GET} y \texttt{POST /profesores} & backend & Ángel & Hecho \\
+\#23 & Crear pantalla de Login (y registro) en Flutter & mobile & Mark & Hecho \\
+\#24 & Maquetar panel principal de lista de profesores & mobile & Mark & Pospuesto (S3) \\
+\#4  & Configurar conexión Wi-Fi en el ESP32 & hardware & Ángel & Pospuesto (S3) \\
+\bottomrule
+\end{tabular}
+\caption{Resumen de tareas ejecutadas y pospuestas en el Sprint 2.}
+\end{table}
+
+\section{Backend: API REST con Spring Boot}
+
+\subsection{Tecnologías y configuración}
+El backend se ha implementado con \textbf{Spring Boot} y \textbf{Maven} dentro de \texttt{src/backend/}, utilizando las siguientes dependencias principales:
+\begin{itemize}
+    \item \textbf{Spring Web:} Para la exposición de los \textit{endpoints} REST.
+    \item \textbf{Spring Data JPA:} Para el mapeo objeto-relacional (ORM) y la generación automática del esquema en PostgreSQL.
+    \item \textbf{PostgreSQL Driver:} Para la conexión JDBC con el contenedor \texttt{smartpresence\_db}.
+    \item \textbf{Lombok:} Para reducir código repetitivo (\textit{getters}, \textit{setters} y constructores).
+\end{itemize}
+
+\subsection{Esquema de base de datos}
+Mediante entidades JPA en el paquete \texttt{com.smartpresence.backend.model} se han generado automáticamente las tablas en la base de datos \texttt{smartpresence}:
+\begin{itemize}
+    \item \textbf{\texttt{profesores} (\texttt{Profesor.java}):} Almacena \texttt{id}, \texttt{uid\_tarjeta} (único, asociado a la tarjeta RFID), \texttt{nombre}, \texttt{apellidos}, \texttt{email} (único), \texttt{departamento} y el booleano \texttt{en\_el\_centro} para indicar el estado de presencia actual.
+    \item \textbf{\texttt{registro\_fichaje} (\texttt{RegistroFichaje.java}):} Registra el historial de entradas y salidas con \texttt{id}, clave foránea \texttt{profesor\_id} (relación \texttt{@ManyToOne} con \texttt{profesores}), \texttt{fecha\_hora} y \texttt{tipo} (enumerado \texttt{TipoFichaje} con valores \texttt{ENTRADA} o \texttt{SALIDA}).
+\end{itemize}
+
+\subsection{Endpoints implementados}
+En el paquete \texttt{controller} se han desarrollado y probado con el cliente HTTP integrado de IntelliJ IDEA los siguientes \textit{endpoints} (con \texttt{@CrossOrigin} habilitado para permitir futuras peticiones desde Flutter):
+\begin{itemize}
+    \item \textbf{\texttt{POST /fichaje}:} Recibe el \texttt{uidTarjeta} en formato JSON, busca al profesor correspondiente, alterna automáticamente su estado \texttt{enElCentro} (\texttt{ENTRADA} si estaba fuera, \texttt{SALIDA} si estaba dentro) y guarda el evento en \texttt{registro\_fichaje}.
+    \item \textbf{\texttt{GET /profesores}:} Devuelve la lista completa de profesores junto con su estado actual en el centro, preparada para alimentar el panel principal de la app móvil.
+    \item \textbf{\texttt{POST /profesores}:} Permite dar de alta nuevos profesores en el sistema, validando que el \texttt{uidTarjeta} no esté duplicado (devolviendo código HTTP \texttt{409 Conflict} en caso contrario).
+\end{itemize}
+
+\section{Cliente móvil: aplicación Flutter}
+
+\subsection{Estructura del código}
+El proyecto Flutter se ha subido completo a \texttt{src/mobile/}. El código fuente dentro de \texttt{lib/} sigue una arquitectura modular:
+\begin{itemize}
+    \item \texttt{views/}: Pantallas de la aplicación (\texttt{login\_view.dart}, \texttt{register\_view.dart} y el esqueleto inicial de \texttt{home\_view.dart}).
+    \item \texttt{models/}: Clases de datos (\texttt{user\_model.dart}).
+    \item \texttt{services/}: Servicios de autenticación y futura comunicación con la API (\texttt{auth\_service.dart}).
+\end{itemize}
+
+\subsection{Pantallas implementadas y control de versiones}
+Durante este sprint se han desarrollado las vistas de inicio de sesión (\texttt{login\_view.dart}) y registro (\texttt{register\_view.dart}), además de la estructura base de servicios de autenticación. El panel principal (\texttt{home\_view.dart}, Issue \#24) se ha dejado creado como esqueleto y su maquetación completa con los indicadores semafóricos y la conexión a \texttt{GET /profesores} se abordará en el Sprint 3.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\linewidth]{codigo.png}
+    \caption{Código fuente de la implementación de la pantalla de inicio de sesión en Flutter.}
+    \label{fig:codigo_login}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\linewidth]{loging.png}
+    \caption{Interfaz visual de la pantalla de inicio de sesión (\texttt{login\_view.dart}).}
+    \label{fig:interfaz_login}
+\end{figure}
+
+El trabajo se realizó en la rama \texttt{dev/mark} y se incorporó a \texttt{main} mediante \textit{Pull Request}, manteniendo fuera del repositorio los archivos sensibles de credenciales.
+
+\section{Retrospectiva del Sprint 2}
+\begin{itemize}
+    \item \textbf{Qué ha ido bien:} Se ha levantado y probado por completo la API REST en Spring Boot conectada a PostgreSQL en Docker, y se ha estructurado correctamente el proyecto Flutter con sus primeras vistas. El flujo de trabajo con ramas individuales ha evitado los conflictos del Sprint 1.
+    \item \textbf{Qué ha ido mal:} No dio tiempo a iniciar la parte de hardware (ESP32 y lector MFRC522) ni a completar la maquetación del panel principal de profesores.
+    \item \textbf{Qué mejorar en el Sprint 3:} Priorizar desde el inicio la integración real entre Flutter y la API de Spring Boot, y comenzar las pruebas físicas con el ESP32.
+\end{itemize}
+
+\section{Próximos pasos (Sprint 3)}
+\begin{itemize}
+    \item Completar \texttt{home\_view.dart} en Flutter con la lista de profesores, los indicadores verde/rojo y el consumo real del \textit{endpoint} \texttt{GET /profesores}.
+    \item Leer el UID de tarjetas RFID con el módulo MFRC522 en el ESP32 (Issue \#5) y configurar su conexión Wi-Fi (Issue \#4) para enviar peticiones a \texttt{POST /fichaje}.
+    \item Añadir un \textit{endpoint} \texttt{GET /fichajes} en el backend para consultar el historial de registros.
 \end{itemize}
 
 \end{document}
