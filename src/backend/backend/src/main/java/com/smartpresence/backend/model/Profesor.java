@@ -33,5 +33,5 @@ public class Profesor {
 
     // indica si el profesor está actualmente dentro del centro
     @Column(name = "en_el_centro", nullable = false)
-    private boolean enElCentro = false;
+    private Boolean enElCentro = false;
 }
