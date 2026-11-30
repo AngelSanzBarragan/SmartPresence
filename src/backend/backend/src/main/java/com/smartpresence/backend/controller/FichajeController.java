@@ -37,7 +37,7 @@ public class FichajeController {
         Profesor profesor = profesorOpt.get();
 
         // 2. Alternar el estado: si estaba fuera -> ENTRADA; si estaba dentro -> SALIDA
-        boolean nuevoEstado = !profesor.isEnElCentro();
+        boolean nuevoEstado = !Boolean.TRUE.equals(profesor.getEnElCentro());
         TipoFichaje tipo = nuevoEstado ? TipoFichaje.ENTRADA : TipoFichaje.SALIDA;
 
         profesor.setEnElCentro(nuevoEstado);

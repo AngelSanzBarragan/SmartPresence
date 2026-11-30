@@ -1,41 +1,51 @@
 # SmartPresence
 
-> **La digitalización definitiva del control horario del profesorado.**
+> *"La digitalización definitiva del control horario del profesorado."*
 
-Proyecto optativo intermodular desarrollado para los ciclos formativos **DAM1 / ASIX1**.
-
----
-
-## Objetivo del repositorio
-Centralizar el código fuente, la infraestructura de despliegue, el diseño de hardware y la documentación técnica del sistema **SmartPresence**. El proyecto integra un lector físico RFID con microcontrolador ESP32, un backend modular con API REST y base de datos relacional desplegados con Docker, y una aplicación móvil desarrollada en Flutter para la consulta en tiempo real del estado del profesorado.
+Sistema integral para el registro y control de presencia en tiempo real del profesorado en centros educativos mediante hardware IoT (ESP32 + RFID), una API REST en Spring Boot con PostgreSQL y una aplicación móvil en Flutter.
 
 ---
 
 ## Equipo y Roles
-* **Ángel Sanz Barragán**: Scrum Master -> Responsable de Hardware e Infraestructura Backend (ESP32, API REST, Docker).
-* **Mark Ruiz Correa**: Product Owner auxiliar & Responsable de Cliente Móvil y Documentación (Flutter, UX/UI, Memoria LaTeX).
+
+* **Ángel Sanz Barragán:** Scrum Master | Hardware (ESP32) | Backend (Spring Boot & Docker)
+* **Mark Ruiz Correa:** Product Owner auxiliar | Frontend Móvil (Flutter, UX/UI) | Documentación (LaTeX)
 
 ---
 
-## Definition of Done (DoD)
-Para que una tarea o Issue se considere completada y se mueva a la columna **Hecho (Done)**, debe cumplir:
-1. El código o entregable cumple con los requisitos descritos en el Issue.
-2. No contiene errores de compilación ni ejecución en local.
-3. El código sigue las convenciones de estilo del proyecto y está comentado donde sea necesario.
-4. Los cambios se han incorporado mediante **Pull Request** revisada y aprobada por otro miembro del equipo (no push directo a `main`).
-5. La documentación técnica asociada (o memoria en LaTeX) se ha actualizado si la tarea lo requería.
-6. El Issue correspondiente queda cerrado y vinculado al commit o PR.
+## Estado Actual del Proyecto (Fin de Sprint 2)
+
+### Completado
+* **Infraestructura:** Base de datos PostgreSQL 15 desplegada en Docker (`smartpresence_db`).
+* **Backend (Spring Boot + JPA):**
+  * Esquema relacional autogenerado (`profesores` y `registro_fichaje`).
+  * `POST /fichaje`: registro automático de `ENTRADA` / `SALIDA` mediante `uidTarjeta`.
+  * `GET /profesores`: listado de docentes con estado `enElCentro` y CORS habilitado.
+  * `POST /profesores`: alta de profesores con validación de tarjetas duplicadas (`409 Conflict`).
+* **Aplicación Móvil (Flutter):**
+  * Arquitectura modular (`views/`, `models/`, `services/`).
+  * Pantallas de inicio de sesión (`login_view.dart`) y registro (`register_view.dart`) con Firebase Auth.
+  * Esqueleto inicial de `home_view.dart`.
+* **Documentación:** Memoria técnica en LaTeX (`docs/memoria/`) y presentación del Sprint 2 (`docs/actas/`).
+
+### Próximos Pasos (Sprint 3)
+* Completar `home_view.dart` con indicadores semafóricos (verde/rojo) y conectar Flutter con `GET /profesores`.
+* Lectura de tarjetas RFID con ESP32 + MFRC522 y envío por Wi-Fi a `POST /fichaje`.
+* Endpoint `GET /fichajes` para consultar el historial completo.
 
 ---
 
-## Estructura del proyecto
+## Estructura del Repositorio
+
 ```text
+SmartPresence/
+├── README.md
 ├── docs/
-│   ├── memoria/          # Fuentes LaTeX (.tex) y PDF compilado
-│   ├── actas/            # Actas de reuniones y ceremonias
-│   └── retrospectivas/   # Revisiones y retrospectivas de cada sprint
-├── src/
-│   ├── hardware/         # Código C++ para ESP32 (Arduino IDE / Wokwi)
-│   ├── backend/          # API REST, modelos de BD y docker-compose.yml
-│   └── mobile/           # Aplicación móvil en Flutter
-└── README.md
+│   ├── actas/          # Presentaciones y actas de sprint
+│   ├── adr/            # Registros de decisiones de arquitectura
+│   ├── memoria/        # Memoria técnica en LaTeX (.tex) y PDF compilado
+│   └── retrospectivas/ # Retrospectivas de cada sprint
+└── src/
+    ├── backend/        # API REST en Spring Boot y docker-compose.yml
+    ├── hardware/       # Código C++ para ESP32 (Sprint 3)
+    └── mobile/         # Aplicación móvil en Flutter
