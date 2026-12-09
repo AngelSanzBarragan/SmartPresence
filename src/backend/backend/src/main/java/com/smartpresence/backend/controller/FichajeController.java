@@ -6,15 +6,18 @@ import com.smartpresence.backend.model.TipoFichaje;
 import com.smartpresence.backend.repository.ProfesorRepository;
 import com.smartpresence.backend.repository.RegistroFichajeRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 public class FichajeController {
 
@@ -23,6 +26,11 @@ public class FichajeController {
 
     // DTO simple para recibir el JSON: { "uidTarjeta": "A1B2C3D4" }
     public record FichajeRequest(String uidTarjeta) {}
+
+    @GetMapping("/fichajes")
+    public List<RegistroFichaje> obtenerHistorial() {
+        return registroFichajeRepository.findAll(Sort.by(Sort.Direction.DESC, "fechaHora"));
+    }
 
     @PostMapping("/fichaje")
     public ResponseEntity<?> registrarFichaje(@RequestBody FichajeRequest request) {
