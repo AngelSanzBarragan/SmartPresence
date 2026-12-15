@@ -50,3 +50,54 @@ Sistema integral para el registro y control de presencia en tiempo real del prof
 ```bash
 cd src/backend/backend
 docker compose up -d
+```
+
+### 2. Arrancar el Backend (Spring Boot)
+Desde IntelliJ IDEA ejecutando `BackendApplication.java` o por terminal:
+```bash
+./mvnw spring-boot:run
+```
+La API quedará disponible en `http://localhost:8080`.
+
+### 3. Lanzar la aplicación Flutter
+```bash
+cd src/mobile
+flutter pub get
+flutter run -d chrome
+```
+Inicia sesión (o crea una cuenta nueva) para acceder al panel de profesores en tiempo real.
+
+### 4. Ejecutar el emulador del lector RFID
+En una segunda terminal:
+```bash
+py src/hardware/simulador_rfid.py
+```
+Selecciona una tarjeta registrada (ej. `1234ABCD`) para alternar entre `ENTRADA` y `SALIDA`, y pulsa el botón de **Actualizar** en la app de Flutter para comprobar el cambio de estado al instante.
+
+---
+
+## Estructura del Repositorio
+
+```text
+SmartPresence/
+├── README.md
+├── docs/
+│   ├── actas/          # Presentaciones y actas de sprint
+│   ├── adr/            # Registros de decisiones de arquitectura
+│   ├── memoria/        # Memoria técnica en LaTeX (.tex) y PDF compilado
+│   └── retrospectivas/ # Retrospectivas de cada sprint
+└── src/
+    ├── backend/        # API REST en Spring Boot y docker-compose.yml
+    ├── hardware/       # Firmware ESP32 (smartpresence_esp32.ino) y emulador Python (simulador_rfid.py)
+    └── mobile/         # Aplicación multiplataforma en Flutter
+```
+
+---
+
+## Documentación
+
+Toda la documentación académica del proyecto se encuentra en la carpeta `docs/`:
+* **Memoria técnica:** `docs/memoria/Memoria_SmartPresence.pdf` (fuente en `main.tex`).
+* **Actas y presentaciones:** `docs/actas/`.
+* **Decisiones de arquitectura (ADRs):** `docs/adr/`.
+* **Retrospectivas:** `docs/retrospectivas/`.
