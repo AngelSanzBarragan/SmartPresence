@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "679533910402",
+    "project_id": "smart-presence-c625d",
+    "storage_bucket": "smart-presence-c625d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:679533910402:android:e14f9a29d14f63cfaf579b",
+        "android_client_info": {
+          "package_name": "com.miempresa.mi_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTz6N_6eoUzR6ylmwbTJYeK8YQmYTrzIk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
