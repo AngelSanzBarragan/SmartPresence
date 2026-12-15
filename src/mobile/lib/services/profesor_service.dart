@@ -19,8 +19,9 @@ class ProfesorService {
       ];
     }
  
+    final timestamp = DateTime.now().millisecondsSinceEpoch;
     final response = await http
-        .get(Uri.parse('$baseUrl/profesores'))
+        .get(Uri.parse('$baseUrl/profesores?t=$timestamp'))
         .timeout(const Duration(seconds: 10));
  
     if (response.statusCode != 200) {
