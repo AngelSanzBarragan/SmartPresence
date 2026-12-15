@@ -1,0 +1,16 @@
+﻿# Flutter / Dart
+**/.dart_tool/
+**/build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IntelliJ / IDEs
+**/.idea/
+*.iml
+
+# Java / Maven
+**/target/
+
+# Python
+**/__pycache__/
+*.pyc
